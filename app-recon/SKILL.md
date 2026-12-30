@@ -5,7 +5,7 @@ description: Entende a ideia de um app antes de criar qualquer coisa - escopo, t
 
 # App Recon
 
-Primeira etapa: `app-recon` → `app-architect` → `app-bootstrap` → `app-ready`. Não criar código nem recursos aqui.
+Primeira etapa: `app-recon` → `app-architect` → `app-preview` → `app-build`. Não criar código nem recursos aqui.
 
 ## 1. Escopo
 

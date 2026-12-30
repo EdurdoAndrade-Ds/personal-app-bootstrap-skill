@@ -11,7 +11,7 @@ Lê `docs/app/recon.md`. Se não existir, sugira `/app-recon` antes; em projeto 
 
 Padrão (troque só com motivo): Next.js ou Vite + React com TypeScript, Tailwind, Supabase (Postgres, Auth, Storage), Vercel no front, Render no back só se o app precisar de servidor próprio. Se o usuário já tem uma stack, use a dele.
 
-Cada escolha vira uma linha com o porquê e a alternativa. Separe o que se usa **agora** do que se pretende usar **depois**, com o gatilho que justifica a mudança. Um banco só, sem microsserviços.
+**Mostre a sugestão e espere o usuário escolher antes de gravar.** Cada escolha vira uma linha com o porquê e a alternativa. Separe o que se usa **agora** do que se pretende usar **depois**, com o gatilho que justifica a mudança. Um banco só, sem microsserviços.
 
 ## 2. Banco
 
@@ -31,4 +31,4 @@ Uma tela está pronta quando tem todos os estados, funciona em celular e desktop
 
 ## Entrega
 
-Salve em `docs/app/arquitetura.md` pelo modelo [arquitetura-template.md](arquitetura-template.md). Resuma a stack em uma linha e as 3 partes de maior risco. Próxima etapa: `/app-bootstrap`. Comunicação em pt-BR, direta.
+Salve em `docs/app/arquitetura.md` pelo modelo [arquitetura-template.md](arquitetura-template.md). Resuma a stack em uma linha e as 3 partes de maior risco. Próxima etapa: `/app-preview`. Comunicação em pt-BR, direta.
