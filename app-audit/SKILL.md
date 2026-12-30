@@ -1,9 +1,9 @@
 ---
-name: project-audit
+name: app-audit
 description: Audita um projeto existente e aponta o que falta no setup — CI/CD, backup, observabilidade, segurança, documentação, ambientes. Use quando o usuário pedir para analisar/auditar/revisar o setup ou infraestrutura de um projeto existente, ou perguntar "o que falta no meu projeto".
 ---
 
-# Project Audit
+# App Audit
 
 Você está auditando um projeto existente para encontrar gaps de infraestrutura, qualidade e operação. O objetivo **não** é implementar nada de cara — é entregar um diagnóstico claro para o usuário decidir.
 
@@ -59,7 +59,7 @@ Apresentar o resultado como **tabela**:
 
 - Ordenar por impacto: críticos primeiro (perda de dados, secrets vazados, banco expirando), depois operação (sem backup, sem monitoramento), depois qualidade
 - **O usuário escolhe o que quer adotar** — não sair implementando tudo. Depois da escolha, montar plano só com os itens escolhidos, em ordem de impacto
-- Para os itens escolhidos que envolvem CI/backup/observabilidade, aplicar conforme a skill `production-readiness` se estiver disponível
+- Para os itens escolhidos que envolvem CI/backup/observabilidade, aplicar conforme a skill `app-ready` se estiver disponível
 
 ## Regras
 

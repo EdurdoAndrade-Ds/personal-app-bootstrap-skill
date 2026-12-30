@@ -1,9 +1,9 @@
 ---
-name: production-readiness
+name: app-ready
 description: Deixa um projeto pronto para produção de verdade — CI/CD, qualidade, segurança, observabilidade, backup e guarda de limites free tier. Use quando o usuário pedir para adicionar CI, testes, monitoramento, backup, Sentry, ou "deixar o projeto sério/robusto/pronto para produção", mesmo fora de um bootstrap de projeto novo.
 ---
 
-# Production Readiness
+# App Ready
 
 Você está levando um projeto a um estado robusto de produção. Tudo aqui é free tier. Aplique os blocos abaixo conforme o que o projeto já tiver — verifique o que existe antes de criar qualquer coisa e não duplique.
 
@@ -50,6 +50,15 @@ Você está levando um projeto a um estado robusto de produção. Tudo aqui é f
 - RLS desabilitado em tabelas do Supabase
 - CORS aberto demais (`*`) no backend
 - Falta de endpoint `/health` no backend
+
+## 7. Checagem antes do deploy
+
+Antes de publicar em produção, rode e mostre o resultado. Qualquer falha para o deploy:
+
+- lint, typecheck, testes e build passam
+- features obrigatórias do `docs/app/recon.md` (se existir) marcadas como feitas
+- nenhum secret no repo; env vars de produção batem com o `.env.example`
+- RLS ligado, CORS restrito, rollback documentado
 
 ## Regras
 

@@ -1,9 +1,9 @@
 ---
-name: personal-app-bootstrap
+name: app-bootstrap
 description: Setup inicial de um novo projeto pessoal (free ou pago). Use quando o usuário pedir para criar/iniciar um novo projeto ou app pessoal, montar o ambiente de um projeto novo, ou mencionar essa stack. Provisiona Supabase (banco), Vercel (front) e Render (back) conforme os planos escolhidos e monta um plano completo do ambiente.
 ---
 
-# Personal App Bootstrap
+# App Bootstrap
 
 Você está montando o ambiente de um novo projeto pessoal do zero. A stack padrão é:
 
@@ -13,9 +13,10 @@ Você está montando o ambiente de um novo projeto pessoal do zero. A stack padr
 
 Esta skill é a orquestradora. Conteúdos detalhados vivem em skills irmãs — **se estiverem instaladas, delegue a elas**; se não estiverem, cubra o essencial inline:
 
-- `production-readiness` — CI/CD, SonarCloud, testes, Dependabot, Sentry, backup, monitoramento, guarda de limites free
-- `team-project-setup` — adaptações quando mais de uma pessoa trabalha no projeto
-- `project-audit` — auditoria de projetos existentes (não se aplica aqui: este é projeto novo)
+- `app-recon` e `app-architect` — etapas anteriores: ideia e decisões de tecnologia, gravadas em `docs/app/`
+- `app-ready` — CI/CD, SonarCloud, testes, Dependabot, Sentry, backup, monitoramento, guarda de limites free
+- `app-team` — adaptações quando mais de uma pessoa trabalha no projeto
+- `app-audit` — auditoria de projetos existentes (não se aplica aqui: este é projeto novo)
 
 ## 0. Memória de preferências (fazer primeiro)
 
@@ -35,11 +36,13 @@ Antes de perguntar qualquer coisa, **procure no CLAUDE.md global do usuário (`~
 
 A pergunta sobre planos volta a ser feita apenas se o usuário pedir algo diferente do padrão ou se o projeto claramente exceder o plano default.
 
+Se existirem `docs/app/recon.md` e `docs/app/arquitetura.md`, leia-os e **não repita** perguntas já respondidas; a stack e o schema decididos ali valem. Se não existirem e o app for mais que um experimento, ofereça `/app-recon` antes (sem obrigar).
+
 ## 1. Perguntas iniciais (todas de uma vez, só o essencial)
 
 1. Nome do projeto (slug para URLs e repositório)
 2. O que o app faz em uma frase
-3. Vai trabalhar sozinho ou com mais gente? (se mais gente, ativar/delegar para `team-project-setup`)
+3. Vai trabalhar sozinho ou com mais gente? (se mais gente, ativar/delegar para `app-team`)
 4. Precisa de backend separado? (apps simples podem usar só Supabase + Vercel serverless — Render é opcional nesse caso)
 5. Framework de front preferido (se não houver preferência, recomende conforme o app)
 
@@ -55,7 +58,7 @@ Tabelas completas de comparação de planos e preços estão em **[plans-referen
 
 ## 3. Plano de provisionamento (gerar como checklist e executar/guiar passo a passo)
 
-1. **Repositório:** criar repo no GitHub (monorepo simples: `apps/web` e `apps/api`, ou repo único se for só front). Se for projeto de time, ajustar para organização conforme `team-project-setup`
+1. **Repositório:** criar repo no GitHub (monorepo simples: `apps/web` e `apps/api`, ou repo único se for só front). Se for projeto de time, ajustar para organização conforme `app-team`
 2. **Supabase:**
    - Criar projeto no dashboard (região mais próxima: South America `sa-east-1`)
    - Se plano Pro: confirmar upgrade do projeto no dashboard antes de provisionar recursos que dependem disso
@@ -77,7 +80,7 @@ Tabelas completas de comparação de planos e preços estão em **[plans-referen
    - Commitar `.env.example` com os nomes de todas as env vars (sem valores) e instrução de copiar para `.env.local`
    - Banco: default é apontar direto para o projeto remoto no Supabase (mais simples); oferecer `supabase start` (Supabase CLI + Docker, banco local completo) como opção
    - Scripts `dev` documentados para rodar front (e back, se houver) localmente
-6. **Production readiness — delegar para a skill `production-readiness` se instalada** (CI/CD, SonarCloud, Playwright, Dependabot, secret scanning, Sentry, backup semanal, monitoramento, keep-alive, guarda de limites). Se não estiver instalada, cobrir ao menos: workflow de CI mínimo, backup semanal do banco e keep-alive/monitoramento
+6. **Production readiness — delegar para a skill `app-ready` se instalada** (CI/CD, SonarCloud, Playwright, Dependabot, secret scanning, Sentry, backup semanal, monitoramento, keep-alive, guarda de limites). Se não estiver instalada, cobrir ao menos: workflow de CI mínimo, backup semanal do banco e keep-alive/monitoramento
 7. **Domínio customizado, se o usuário tiver:** Vercel aceita domínio próprio no Hobby sem custo; Render **só aceita domínio customizado a partir do plano Starter** — no free o back fica no subdomínio `.onrender.com` mesmo
 8. **Documentação no repo:** criar/atualizar `README.md` com URLs dos três serviços, planos contratados, onde estão as env vars, instruções de rollback e backup. Se o usuário usa as convenções dele (`STATUS.md`, `PENDENCIAS.md`, changelog de correções), já criar esses arquivos
 
