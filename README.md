@@ -1,12 +1,26 @@
 # personal-app-bootstrap-skill
 
-Pacote de skills para [Claude Code](https://claude.ai/code) que cuida do ciclo completo de projetos pessoais — do zero ao deploy e à operação — usando free tiers de Supabase, Vercel e Render.
+Pacote de skills para [Claude Code](https://claude.ai/code) que leva um projeto pessoal da ideia ao deploy e à operação, usando free tiers de Supabase, Vercel e Render.
+
+## Como funciona
+
+```
+/app-recon      entende a ideia          → docs/app/recon.md
+/app-architect  sugere a stack e espera  → docs/app/arquitetura.md
+                você escolher
+/app-preview    mostra as telas e ajusta → docs/app/preview.md
+                até você aprovar
+   (abra uma conversa nova: /clear)
+/app-build      constrói e sobe, só com o seu ok
+```
+
+Nada é publicado antes do `app-build`. Cada etapa lê o documento da anterior, por isso a conversa pode ser nova.
+
+Projeto que já existe: comece por `/app-audit`.
 
 ## As 8 skills
 
 Todas começam com `app-`: digite `/app-` e a lista aparece.
-
-Ordem em projeto novo: `app-recon` → `app-architect` → `app-preview` → conversa nova → `app-build` (que usa `app-bootstrap` e `app-ready`).
 
 | Skill | O que faz | Quando ativa |
 |---|---|---|
@@ -30,19 +44,25 @@ mkdir -p ~/.claude/skills
 cp -r app-* ~/.claude/skills/
 ```
 
-Ou instale só as que quiser — cada pasta é independente.
+Ou instale só as que quiser. O fluxo de `app-recon` a `app-build` funciona melhor com o pacote completo.
+
+**Vinha da versão antiga?** Apague `personal-app-bootstrap`, `production-readiness`, `project-audit` e `team-project-setup` de `~/.claude/skills/`, senão as duas versões ficam ativas.
 
 ## Uso
 
-Não precisa invocar pelo nome — basta pedir em linguagem natural:
+Digite o comando ou peça em linguagem natural:
 
-- *"quero criar um app novo de finanças pessoais"* → bootstrap
-- *"analisa meu projeto, o que falta no setup?"* → audit
+- *"tenho uma ideia de app de finanças pessoais"* → app-recon
+- *"que tecnologia devo usar?"* → app-architect
+- *"quero ver as telas"* → app-preview
+- *"pode rodar o build"* → app-build
+- *"analisa meu projeto, o que falta no setup?"* → app-audit
 - *"adiciona CI, backup e monitoramento"* → app-ready
 - *"meu irmão vai ajudar no projeto"* → app-team
 
 ## Destaques
 
+- **Você aprova antes de publicar:** stack, telas e deploy esperam o seu ok
 - **Zero fricção:** o free tier é declarado como default de cara ("vou montar tudo no free, se quiser pago é só avisar") — sem interrogatório
 - **Memória de planos:** salva suas escolhas no `~/.claude/CLAUDE.md` e nunca mais pergunta
 - **Backup semanal automático** do Supabase via `pg_dump` (o free não tem backup)
