@@ -2,16 +2,18 @@
 
 Pacote de skills para [Claude Code](https://claude.ai/code) que cuida do ciclo completo de projetos pessoais — do zero ao deploy e à operação — usando free tiers de Supabase, Vercel e Render.
 
-## As 6 skills
+## As 8 skills
 
 Todas começam com `app-`: digite `/app-` e a lista aparece.
 
-Ordem em projeto novo: `app-recon` → `app-architect` → `app-bootstrap` → `app-ready`.
+Ordem em projeto novo: `app-recon` → `app-architect` → `app-preview` → conversa nova → `app-build` (que usa `app-bootstrap` e `app-ready`).
 
 | Skill | O que faz | Quando ativa |
 |---|---|---|
 | **app-recon** | Escopo, telas, fluxos, features e tamanho, em `docs/app/recon.md` | "tenho uma ideia de app" |
 | **app-architect** | Stack, banco, rotas e ordem de construção, em `docs/app/arquitetura.md` | "que tecnologia usar?" |
+| **app-preview** | Telas com dados falsos, ajustadas até você aprovar, em `docs/app/preview.md` | "quero ver as telas" |
+| **app-build** | Constrói o app aprovado e sobe para GitHub e Vercel, com seu ok | "pode rodar o build" |
 | **app-bootstrap** | Orquestradora: setup completo de projeto novo — Supabase, Vercel, Render, ambiente local, memória de planos | "quero criar um app novo" |
 | **app-ready** | CI/CD, SonarCloud, Playwright, Dependabot, secret scanning, Sentry, backup semanal, monitoramento, guarda de limites free | "deixa o projeto pronto pra produção" |
 | **app-audit** | Audita projeto existente e devolve tabela com gaps (status/impacto/esforço) — você escolhe o que adotar | "analisa meu projeto, o que falta?" |
@@ -56,6 +58,10 @@ Não precisa invocar pelo nome — basta pedir em linguagem natural:
 ├── app-architect/
 │   ├── SKILL.md
 │   └── arquitetura-template.md
+├── app-preview/
+│   └── SKILL.md
+├── app-build/
+│   └── SKILL.md
 ├── app-bootstrap/
 │   ├── SKILL.md
 │   └── plans-reference.md    # tabelas de planos/preços — consultada sob demanda
