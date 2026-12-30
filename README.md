@@ -2,16 +2,22 @@
 
 Pacote de skills para [Claude Code](https://claude.ai/code) que cuida do ciclo completo de projetos pessoais — do zero ao deploy e à operação — usando free tiers de Supabase, Vercel e Render.
 
-## As 4 skills
+## As 6 skills
+
+Todas começam com `app-`: digite `/app-` e a lista aparece.
+
+Ordem em projeto novo: `app-recon` → `app-architect` → `app-bootstrap` → `app-ready`.
 
 | Skill | O que faz | Quando ativa |
 |---|---|---|
-| **personal-app-bootstrap** | Orquestradora: setup completo de projeto novo — Supabase, Vercel, Render, ambiente local, memória de planos | "quero criar um app novo" |
-| **production-readiness** | CI/CD, SonarCloud, Playwright, Dependabot, secret scanning, Sentry, backup semanal, monitoramento, guarda de limites free | "deixa o projeto pronto pra produção" |
-| **project-audit** | Audita projeto existente e devolve tabela com gaps (status/impacto/esforço) — você escolhe o que adotar | "analisa meu projeto, o que falta?" |
-| **team-project-setup** | Adapta projeto para time: GitHub Organization, restrições de free tier com colaboradores, onboarding | "mais gente vai trabalhar no projeto" |
+| **app-recon** | Escopo, telas, fluxos, features e tamanho, em `docs/app/recon.md` | "tenho uma ideia de app" |
+| **app-architect** | Stack, banco, rotas e ordem de construção, em `docs/app/arquitetura.md` | "que tecnologia usar?" |
+| **app-bootstrap** | Orquestradora: setup completo de projeto novo — Supabase, Vercel, Render, ambiente local, memória de planos | "quero criar um app novo" |
+| **app-ready** | CI/CD, SonarCloud, Playwright, Dependabot, secret scanning, Sentry, backup semanal, monitoramento, guarda de limites free | "deixa o projeto pronto pra produção" |
+| **app-audit** | Audita projeto existente e devolve tabela com gaps (status/impacto/esforço) — você escolhe o que adotar | "analisa meu projeto, o que falta?" |
+| **app-team** | Adapta projeto para time: GitHub Organization, restrições de free tier com colaboradores, onboarding | "mais gente vai trabalhar no projeto" |
 
-As skills são independentes e se combinam: a `personal-app-bootstrap` delega para as outras quando instaladas, mas cada uma funciona sozinha.
+As skills são independentes e se combinam: a `app-bootstrap` delega para as outras quando instaladas, mas cada uma funciona sozinha.
 
 ## Instalação
 
@@ -19,7 +25,7 @@ As skills são independentes e se combinam: a `personal-app-bootstrap` delega pa
 git clone https://github.com/EdurdoAndrade-Ds/personal-app-bootstrap-skill.git
 cd personal-app-bootstrap-skill
 mkdir -p ~/.claude/skills
-cp -r personal-app-bootstrap production-readiness project-audit team-project-setup ~/.claude/skills/
+cp -r app-* ~/.claude/skills/
 ```
 
 Ou instale só as que quiser — cada pasta é independente.
@@ -30,8 +36,8 @@ Não precisa invocar pelo nome — basta pedir em linguagem natural:
 
 - *"quero criar um app novo de finanças pessoais"* → bootstrap
 - *"analisa meu projeto, o que falta no setup?"* → audit
-- *"adiciona CI, backup e monitoramento"* → production-readiness
-- *"meu irmão vai ajudar no projeto"* → team-project-setup
+- *"adiciona CI, backup e monitoramento"* → app-ready
+- *"meu irmão vai ajudar no projeto"* → app-team
 
 ## Destaques
 
@@ -44,14 +50,20 @@ Não precisa invocar pelo nome — basta pedir em linguagem natural:
 ## Estrutura
 
 ```
-├── personal-app-bootstrap/
+├── app-recon/
+│   ├── SKILL.md
+│   └── recon-template.md
+├── app-architect/
+│   ├── SKILL.md
+│   └── arquitetura-template.md
+├── app-bootstrap/
 │   ├── SKILL.md
 │   └── plans-reference.md    # tabelas de planos/preços — consultada sob demanda
-├── production-readiness/
+├── app-ready/
 │   └── SKILL.md
-├── project-audit/
+├── app-audit/
 │   └── SKILL.md
-└── team-project-setup/
+└── app-team/
     └── SKILL.md
 ```
 

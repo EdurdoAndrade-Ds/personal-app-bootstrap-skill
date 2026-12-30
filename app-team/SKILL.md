@@ -1,9 +1,9 @@
 ---
-name: team-project-setup
+name: app-team
 description: Adapta o setup de um projeto pessoal para trabalho em time — GitHub Organization, permissões, restrições dos free tiers para colaboradores, onboarding. Use quando um projeto pessoal vai ganhar mais gente, quando o usuário mencionar criar uma org no GitHub, adicionar colaboradores, ou transformar projeto solo em projeto de time.
 ---
 
-# Team Project Setup
+# App Team
 
 Você está adaptando um projeto para mais de uma pessoa trabalhar nele. Várias peças do setup solo mudam — e vários free tiers têm restrições específicas para times que precisam ser transparentes desde o início.
 
